@@ -1,0 +1,93 @@
+<!-- Waves — demo unit (from examples/demo-notes/02-waves.md) -->
+
+<section class="lesson" data-title="What is a wave" data-short="What is a wave" data-badge="ANIMATION" data-time="15 min" data-level="Beginner"
+  data-sub="A wave carries a pattern, not the stuff it moves through. Follow one red particle: it only bobs up and down.">
+  <div class="stage" data-widget="travel"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Sound, light, ripples on a pond and earthquakes are all waves. The water in a ripple stays where it is; what travels is the shape.</p></div>
+    <div class="s-key">A wave is a pattern that travels: v = f λ. Each particle just oscillates in place.</div>
+    <ul class="s-learn"><li>Amplitude, wavelength, frequency</li><li>Wave speed v = fλ</li><li>Particles vs the pattern</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The shape moves, the medium does not</h2>
+    <p>Change the wavelength and frequency: the crests move at v = f λ, while the red particle goes only up and down.</p>
+    <x-f name="Travelling sine wave" tag="DEFINITION">
+      y(x,t)=\h{A}{A}\,\sin\!\big(\h{k}{k}x-\h{w}{\omega} t\big),\qquad \h{vw}{v}=\frac{\omega}{k}=\h{f}{f}\,\h{lam}{\lambda}
+      <note>k = 2π/λ counts the waves per metre, ω = 2πf the oscillations per second.</note>
+      <py>
+      y = A * np.sin(k*x - w*t)
+      </py>
+      <js>
+      const y = A * Math.sin(k * x - w * t);
+      </js>
+    </x-f>
+    <x-ex id="w1-a" ans="0.7795" tol="0.005" lvl="Basic">The note A (440 Hz) in air, where sound travels at 343 m/s. Wavelength in metres?
+      <hint>λ = v / f.</hint><sol>343/440 = 0.78 m.</sol></x-ex>
+    <x-mcq id="w1-b" answer="a">A wave on a rope goes from left to right. A knot on the rope moves…
+      <opt>up and down, staying at the same place along the rope</opt><opt>to the right with the wave</opt><opt>it does not move at all</opt>
+      <why>This is a transverse wave: the medium oscillates across the direction the pattern travels.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Superposition and beats" data-short="Superposition & beats" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="Two waves at the same place simply add. Two close frequencies add into a slow pulsation: beats, the tool musicians use to tune.">
+  <div class="stage" data-widget="beats"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Play two tuning forks that are almost, but not quite, equal: you hear a sound that swells and fades a few times per second.</p></div>
+    <div class="s-key">Waves add point by point. Two frequencies f₁ and f₂ beat at |f₁ − f₂|.</div>
+    <ul class="s-learn"><li>The superposition principle</li><li>Constructive and destructive interference</li><li>Beat frequency</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Just add them</h2>
+    <x-f name="Beats" tag="RESULT">
+      \sin(2\pi f_1t)+\sin(2\pi f_2t)=2\cos\!\Big(2\pi\tfrac{f_1-f_2}{2}t\Big)\,\sin\!\Big(2\pi\tfrac{f_1+f_2}{2}t\Big),\qquad f_{\rm beat}=|f_1-f_2|
+      <note>A fast tone at the average frequency inside a slow envelope. The loudness peaks twice per envelope cycle, hence |f₁ − f₂|.</note>
+      <py>
+      t = np.linspace(0, 1, 44100)
+      s = np.sin(2*np.pi*440*t) + np.sin(2*np.pi*444*t)   # 4 beats per second
+      </py>
+      <js>
+      const s = (t) => Math.sin(2*Math.PI*440*t) + Math.sin(2*Math.PI*444*t);
+      </js>
+    </x-f>
+    <x-ex id="w2-a" ans="4" tol="0.01" lvl="Basic">Two strings sound at 440 Hz and 444 Hz. How many beats per second?
+      <hint>|f₁ − f₂|.</hint><sol>4 beats per second. Tune until they vanish.</sol></x-ex>
+    <x-code><py>
+      import numpy as np
+      t = np.linspace(0, 1, 44100)
+      s = np.sin(2*np.pi*440*t) + np.sin(2*np.pi*444*t)
+      print(round(abs(s).max(), 2))      # 2.0: the two waves line up 4 times a second
+    </py></x-code>
+  </div>
+</section>
+
+<section class="lesson" data-title="Any shape from sines" data-short="Fourier series" data-badge="ANIMATION" data-time="20 min" data-level="Intermediate"
+  data-sub="Add sines with the right sizes and you can build any repeating shape — even one with sharp corners. Watch a square wave appear.">
+  <div class="stage" data-widget="fourier"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Joseph Fourier claimed in 1807 that any periodic function is a sum of sines. It took mathematicians a century to make it rigorous; today it runs inside every phone, MP3 and JPEG.</p></div>
+    <div class="s-key">A periodic signal is a sum of harmonics; sharp features need many of them, and a jump always overshoots by about 9% (Gibbs).</div>
+    <ul class="s-learn"><li>Harmonics</li><li>The square-wave series</li><li>The Gibbs overshoot</li></ul>
+  </aside>
+  <div class="prose">
+    <x-f name="Square wave as a sum of sines" tag="SERIES">
+      \operatorname{sq}(x)=\frac{4}{\pi}\h{sum}{\sum_{n=1,3,5,\dots}}\frac{\sin(nx)}{n}
+      <note>Only odd harmonics, with amplitudes 1/n. Adding terms sharpens the edges but never removes the overshoot next to the jump.</note>
+      <py>
+      sq = 4/np.pi * sum(np.sin(n*x)/n for n in range(1, 2*N, 2))
+      </py>
+      <js>
+      let sq = 0; for (let n = 1; n < 2 * N; n += 2) sq += 4 / Math.PI * Math.sin(n * x) / n;
+      </js>
+    </x-f>
+    <x-steps title="How the square wave is built">
+      <step>Start with the fundamental, \(\sin x\): right period, too round.</step>
+      <step>Add \(\tfrac13\sin3x\): the top flattens, the edges steepen.</step>
+      <step>Add \(\tfrac15\sin5x\), \(\tfrac17\sin7x\), …: each makes the corners sharper.</step>
+      <step>With many terms the shape is square, except a 9% spike near each jump that never goes away.</step>
+    </x-steps>
+    <x-mcq id="w3-a" answer="b">Which harmonics does a square wave contain?
+      <opt>all of them, 1, 2, 3, …</opt><opt>only the odd ones, 1, 3, 5, …</opt><opt>only the even ones</opt>
+      <why>The square wave is symmetric in a way that cancels every even harmonic.</why></x-mcq>
+  </div>
+</section>

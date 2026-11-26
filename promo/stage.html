@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- Classbook promo video stage (1920×1080). Rendered frame by frame by promo/render.py:
+     every frame calls setT(t) here and advances the virtual clock of the live demo pages. -->
+<html><head><meta charset="utf-8"><title>Classbook promo stage</title>
+<style>
+@font-face{font-family:JBM;src:url(../docs/demo/assets/fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:JBM;src:url(../docs/demo/assets/fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JBM;src:url(../docs/demo/assets/fonts/jetbrains-mono-latin-800-normal.woff2);font-weight:800}
+:root{--bg:#f2e9dd;--paper:#fffdf9;--ink:#1d1b18;--muted:#756d62;--green:#cfe3b2;--purple:#e4daf1;--orange:#f8dcc4;--blue:#d9e7f5;--yellow:#f3e3c6;--cp:#7a61cc;--co:#e6824c;--cb:#2f84cb;--cg:#3ea255}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:JBM,monospace;color:var(--ink)}
+body{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:48px 48px}
+.scene{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+h1{font-size:150px;font-weight:800;margin:0;letter-spacing:-4px}
+h1 mark{background:var(--green);color:var(--ink);padding:0 22px;border-radius:22px;border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink)}
+.sub{font-size:40px;color:#3b3732;margin-top:34px}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:10px 26px;font-weight:800;font-size:26px;background:var(--paper);box-shadow:0 5px 0 var(--ink)}
+.card{position:absolute;background:var(--paper);border:4px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink)}
+.note{width:420px;height:300px;padding:28px;font-size:22px;line-height:1.55;white-space:pre;overflow:hidden}
+.note b{font-size:26px}
+.win{position:absolute;border:4px solid var(--ink);border-radius:22px;background:var(--paper);box-shadow:0 14px 0 var(--ink);overflow:hidden}
+.win .bar{position:relative;z-index:2;height:54px;border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:12px;padding:0 20px;background:#f8f4ed}
+.win .bar i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:inline-block}
+.win .bar span{margin-left:16px;font-size:20px;color:var(--muted);background:var(--paper);border:2px solid #ddd1c0;border-radius:10px;padding:4px 16px;flex:1}
+.win iframe,.win img{position:absolute;left:0;top:54px;border:0;transform-origin:0 0}
+.cap{position:absolute;left:90px;top:300px;width:520px}
+.cap .k{font-size:22px;font-weight:800;letter-spacing:3px;color:var(--muted)}
+.cap h2{font-size:64px;line-height:1.05;margin:16px 0 22px;font-weight:800}
+.cap p{font-size:28px;line-height:1.45;color:#3b3732;margin:0}
+.num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;border:4px solid var(--ink);font-weight:800;font-size:28px;margin-right:14px;vertical-align:middle}
+.chip{position:relative;display:inline-block;margin:10px 9px;font-size:28px;font-weight:700;border:3px solid var(--ink);border-radius:16px;padding:14px 22px;background:var(--paper);box-shadow:0 5px 0 var(--ink);white-space:nowrap}
+.chip.off{opacity:.35;box-shadow:none;border-style:dashed;text-decoration:line-through}
+.arrow{position:absolute;font-size:90px;font-weight:800}
+.cursor{position:absolute;width:34px;height:34px;z-index:20;pointer-events:none}
+</style></head>
+<body>
+
+<!-- 1 · title -->
+<div class="scene" id="s1">
+  <div class="c" style="top:300px"><h1><span id="t-a">Class</span><mark id="t-b">book</mark></h1>
+    <div class="sub" id="t-sub">your course notes → an interactive digital classbook</div>
+    <div style="margin-top:46px" id="t-pill"><span class="pill">a Claude skill · open source · MIT</span></div></div>
+</div>
+
+<!-- 2 · notes in, classbook out -->
+<div class="scene" id="s2">
+  <div class="card note" id="n1" style="left:110px;top:230px;transform:rotate(-4deg)"></div>
+  <div class="card note" id="n2" style="left:150px;top:470px;transform:rotate(3deg);background:#fbf6ef"><b>Kepler's laws</b>
+1. ellipses, Sun at a focus
+2. equal areas, equal times
+3. T² ∝ a³
+   Mars: a = 1.524 AU → 1.88 yr</div>
+  <div class="arrow" id="ar" style="left:665px;top:470px">→</div>
+  <div class="pill" id="skillpill" style="position:absolute;left:600px;top:400px;background:var(--purple);font-size:20px;padding:8px 16px">✦ Claude skill</div>
+  <div class="win" id="w2" style="left:860px;top:150px;width:960px;height:780px"><div class="bar"><i style="background:#f6d9d3"></i><i style="background:#f3e3c6"></i><i style="background:#cfe3b2"></i><span>you.github.io/my-course</span></div>
+    <iframe id="f-home" src="../docs/demo/index.html" style="width:1440px;height:1090px;transform:scale(.6667)"></iframe></div>
+  <div class="c" style="top:60px"><div style="font-size:46px;font-weight:800" id="s2t">Notes in. <span style="background:var(--green);padding:0 12px;border-radius:12px">Classbook out.</span></div></div>
+</div>
+
+<!-- 3 · feature tour -->
+<div class="scene" id="s3">
+  <div class="cap"><div class="k" id="cap-k"></div><h2 id="cap-h"></h2><p id="cap-p"></p></div>
+  <div class="win" id="w3" style="left:700px;top:110px;width:1130px;height:860px"><div class="bar"><i style="background:#f6d9d3"></i><i style="background:#f3e3c6"></i><i style="background:#cfe3b2"></i><span id="url3"></span></div>
+    <iframe class="f3" id="f-orbit" src="../docs/demo/01.%20Motion%20and%20Orbits/index.html#s3" style="width:1440px;height:1015px;transform:scale(.7847)"></iframe>
+    <iframe class="f3" id="f-hover" src="../docs/demo/01.%20Motion%20and%20Orbits/index.html#s2" style="width:1440px;height:1015px;transform:scale(.7847)"></iframe>
+    <iframe class="f3" id="f-steps" src="../docs/demo/03.%20A%20Short%20History%20of%20Astronomy/index.html#s1" style="width:1440px;height:1015px;transform:scale(.7847)"></iframe>
+    <iframe class="f3" id="f-four" src="../docs/demo/02.%20Waves/index.html#s3" style="width:1440px;height:1015px;transform:scale(.7847)"></iframe>
+    <iframe class="f3" id="f-prac" src="../docs/demo/01.%20Motion%20and%20Orbits/index.html#s1" style="width:1440px;height:1015px;transform:scale(.7847)"></iframe>
+  </div>
+  <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fffdf9" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- 4 · only what you need + devices -->
+<div class="scene" id="s4">
+  <div class="c" style="top:70px;font-size:58px;font-weight:800">Only what your course needs</div>
+  <div class="c" style="top:150px;font-size:28px;color:#3b3732">every block is optional — physics, history, languages, law, code or no code</div>
+  <div id="chips" style="position:absolute;left:160px;right:160px;top:225px;text-align:center"></div>
+  <div class="win" id="w4a" style="left:200px;top:560px;width:900px;height:450px"><div class="bar"><i style="background:#f6d9d3"></i><i style="background:#f3e3c6"></i><i style="background:#cfe3b2"></i><span>dark mode</span></div><img src="../docs/images/dark.png" style="width:1440px;transform:scale(.625)"></div>
+  <div class="win" id="w4b" style="left:1240px;top:430px;width:330px;height:610px;border-radius:40px"><img src="../docs/images/phone.png" style="top:0;width:780px;transform:scale(.423)"></div>
+  <div class="pill" id="off" style="position:absolute;left:1600px;top:600px;background:var(--blue)">works offline</div>
+  <div class="pill" id="gh" style="position:absolute;left:1600px;top:690px;background:var(--orange)">GitHub Pages</div>
+</div>
+
+<!-- 5 · call to action -->
+<div class="scene" id="s5">
+  <div class="c" style="top:150px"><h1 style="font-size:120px">Class<mark>book</mark></h1>
+    <div class="sub" style="font-size:44px;margin-top:40px">Notes in. Interactive classbook out.</div>
+    <div style="margin-top:56px;display:flex;gap:26px;justify-content:center" id="cta">
+      <span class="pill" style="background:var(--green);font-size:30px">★ star it on GitHub</span>
+      <span class="pill" style="font-size:30px">add the skill to Claude</span>
+      <span class="pill" style="background:var(--yellow);font-size:30px">free · MIT</span></div></div>
+  <div id="thumbs" style="position:absolute;left:0;right:0;top:680px;display:flex;gap:34px;justify-content:center">
+    <img src="../docs/images/animation-orbit.png" style="width:420px;border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink)">
+    <img src="../docs/images/kepler.png" style="width:420px;border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink)">
+    <img src="../docs/images/practice.png" style="width:420px;border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink)"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s), clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (u) => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, back = (u) => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2;
+const tw = (t, a, b, e = ease) => e(clamp((t - a) / (b - a)));
+const SC = [["s1", 0, 4.6], ["s2", 4.2, 9.6], ["s3", 9.2, 24.4], ["s4", 24, 27.4], ["s5", 27, 30]];
+const NOTE = "Orbits — lecture 3\nv_c = sqrt(GM / r)\nISS: h = 420 km\n  → v = 7.66 km/s\nescape: √2 · v_c\n(draw Newton's cannon!)";
+const TOUR = [
+  [9.2, 12.4, "f-orbit", "01 · ANIMATIONS", "Ideas that move, move.", "Orbits, waves, algorithms, timelines — play, pause, scrub and change the speed.", "/01-motion/#orbits"],
+  [12.4, 15.3, "f-hover", "02 · HOVER EVERY SYMBOL", "Formulas that explain themselves.", "Each symbol shows its name, meaning and code in your languages.", "/01-motion/#projectiles"],
+  [15.3, 18.3, "f-steps", "03 · STEP-BY-STEP", "Derivations, proofs, stories.", "Reveal one step at a time — or press play.", "/03-history/#timeline"],
+  [18.3, 21.3, "f-four", "04 · A WIDGET PER IDEA", "Explore, don't memorise.", "Sliders and live plots turn every concept into an experiment.", "/02-waves/#fourier"],
+  [21.3, 24.4, "f-prac", "05 · PRACTICE", "Checked instantly.", "Numeric exercises, quick checks with explanations, a cheatsheet and a code lab — built for you.", "/01-motion/#practice"]];
+const CHIPS = [["formulas", 1], ["animations", 1], ["code: Python · MATLAB · R · C++ · …", 1], ["exercises", 1], ["quick checks", 1], ["labs", 0], ["project", 0], ["step-by-step", 1], ["figures", 1]];
+$("#chips").innerHTML = CHIPS.map((c, i) => `<div class="chip" id="ch${i}">${c[0]}</div>`).join("");
+const cur = $("#cur");
+function setT(t) {
+  SC.forEach(([id, a, b]) => { const o = Math.min(tw(t, a, a + .45), 1 - tw(t, b - .45, b)); $("#" + id).style.opacity = o; $("#" + id).style.visibility = o > 0 ? "visible" : "hidden"; });
+  // 1 · title
+  const u1 = tw(t, .2, 1.1, back); $("#t-a").style.opacity = tw(t, .1, .7); $("#t-b").style.display = "inline-block"; $("#t-b").style.transform = `scale(${.4 + .6 * u1}) rotate(${(1 - u1) * -12}deg)`;
+  $("#t-sub").style.opacity = tw(t, 1.1, 1.8); $("#t-sub").style.transform = `translateY(${(1 - tw(t, 1.1, 1.8)) * 30}px)`;
+  $("#t-pill").style.opacity = tw(t, 1.9, 2.5); $("#s1").style.transform = `scale(${1 + .04 * tw(t, 0, 4.6, (u) => u)})`;
+  // 2 · notes → classbook
+  const typed = Math.floor(NOTE.length * tw(t, 4.5, 6.6, (u) => u)); $("#n1").innerHTML = "<b>" + NOTE.slice(0, Math.min(typed, 18)) + "</b>" + NOTE.slice(18, typed).replace(/\n/g, "\n");
+  $("#n2").style.opacity = tw(t, 5.6, 6.2); $("#ar").style.opacity = $("#skillpill").style.opacity = tw(t, 6.4, 6.9);
+  $("#ar").style.transform = `translateX(${Math.sin(t * 5) * 10}px)`; $("#skillpill").style.transform = `scale(${.7 + .3 * tw(t, 6.4, 7, back)})`;
+  const u2 = tw(t, 6.9, 7.8, back); $("#w2").style.opacity = tw(t, 6.9, 7.3); $("#w2").style.transform = `translateY(${(1 - u2) * 80}px) scale(${.85 + .15 * u2})`;
+  $("#f-home").contentWindow.scrollTo && (() => { try { $("#f-home").contentWindow.scrollTo(0, 260 * tw(t, 8.2, 9.4)); } catch (e) {} })();
+  $("#s2t").style.opacity = tw(t, 4.4, 5);
+  // 3 · tour
+  let cap = TOUR[0];
+  TOUR.forEach((s) => { if (t >= s[0]) cap = s; });
+  TOUR.forEach((s) => { const f = $("#" + s[2]); f.style.opacity = s === cap ? 1 : 0; });
+  const a = tw(t, cap[0], cap[0] + .5); $("#cap-k").textContent = cap[3]; $("#cap-h").textContent = cap[4]; $("#cap-p").textContent = cap[5]; $("#url3").textContent = "you.github.io/my-course" + cap[6];
+  $(".cap").style.opacity = a; $(".cap").style.transform = `translateX(${(1 - a) * -40}px)`;
+  $("#w3").style.transform = `scale(${1 + .015 * Math.sin((t - cap[0]) * .8)})`;
+  cur.style.opacity = 0;
+  if (cap[2] === "f-hover") { const u = tw(t, 12.6, 13.4); cur.style.opacity = 1; cur.style.left = (1500 - 405 * u) + "px"; cur.style.top = (800 - 432 * u) + "px"; }
+  // 4 · chips + devices
+  CHIPS.forEach((c, i) => { const e = $("#ch" + i), u = tw(t, 24.3 + i * .12, 24.7 + i * .12, back); e.style.opacity = clamp(u); e.style.transform = `scale(${.6 + .4 * u})`; e.classList.toggle("off", !c[1] && t > 25.6); });
+  $("#w4a").style.opacity = tw(t, 25, 25.5); $("#w4a").style.transform = `translateY(${(1 - tw(t, 25, 25.6)) * 60}px)`;
+  $("#w4b").style.opacity = tw(t, 25.3, 25.8); $("#w4b").style.transform = `translateY(${(1 - tw(t, 25.3, 25.9)) * 60}px)`;
+  $("#off").style.opacity = tw(t, 25.9, 26.3); $("#gh").style.opacity = tw(t, 26.1, 26.5);
+  // 5 · CTA
+  $("#s5").style.transform = `scale(${.96 + .04 * tw(t, 27, 28.2)})`; $("#cta").style.opacity = tw(t, 27.8, 28.4); $("#thumbs").style.opacity = tw(t, 28.2, 28.8); $("#thumbs").style.transform = `translateY(${(1 - tw(t, 28.2, 28.9)) * 80}px)`;
+}
+setT(0);
+</script></body></html>

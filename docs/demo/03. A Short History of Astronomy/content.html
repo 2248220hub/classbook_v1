@@ -1,0 +1,54 @@
+<!-- A Short History of Astronomy — demo unit with no code (from examples/demo-notes/03-history.md).
+     Because there is no code here, the Code Lab tab disappears on this unit's page. -->
+
+<section class="lesson" data-title="From Earth to Sun at the centre" data-short="Earth → Sun" data-badge="HISTORY" data-time="15 min" data-level="Beginner"
+  data-sub="1,500 years of watching the sky, in six moments. Step through the timeline: each idea answers a problem left by the one before.">
+  <div class="stage" data-widget="timeline"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>For most of history the Earth sat still at the centre of everything. Changing that took better observations, better mathematics and some courage.</p></div>
+    <div class="s-key">The heliocentric model won not because it was prettier, but because Kepler's ellipses fitted Tycho's precise data and Newton's gravity explained why.</div>
+    <ul class="s-learn"><li>The geocentric model and epicycles</li><li>Copernicus, Tycho, Kepler, Galileo</li><li>Why Newton closed the debate</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">STORY</span>Six moments</h2>
+    <x-steps title="The road to the Sun-centred system" delay="2.2">
+      <step><b>c. 150 · Ptolemy</b> — the Earth is fixed; planets ride small circles (epicycles) on large circles. It predicts positions well enough for centuries.</step>
+      <step><b>1543 · Copernicus</b> — puts the Sun at the centre. Retrograde loops of Mars become an effect of the Earth overtaking it. Still circles, still epicycles.</step>
+      <step><b>1572–1601 · Tycho Brahe</b> — measures planetary positions to about 1 arcminute without a telescope: the best data of the age.</step>
+      <step><b>1609 · Kepler</b> — Tycho's Mars data refuse to fit any circle: the orbit is an <i>ellipse</i> with the Sun at one focus.</step>
+      <step><b>1610 · Galileo</b> — the telescope shows moons orbiting Jupiter and the full phases of Venus: not everything circles the Earth.</step>
+      <step><b>1687 · Newton</b> — one law of gravity explains Kepler's ellipses, the Moon and falling apples together.</step>
+    </x-steps>
+    <x-mcq id="h1-a" answer="c">Which observation was impossible to explain with everything orbiting the Earth?
+      <opt>the daily rising of the Sun</opt><opt>the colour of Mars</opt><opt>the full set of phases of Venus</opt>
+      <why>In Ptolemy's arrangement Venus always stays between us and the Sun, so it could never look full. Galileo saw it full.</why></x-mcq>
+    <x-think>Copernicus' model was not more accurate than Ptolemy's. Why might people still have preferred it?</x-think>
+  </div>
+</section>
+
+<section class="lesson" data-title="Kepler's three laws" data-short="Kepler's laws" data-badge="ANIMATION" data-time="20 min" data-level="Beginner"
+  data-sub="Ellipses, equal areas in equal times, and a rule linking the size of an orbit to its year. Watch a planet speed up near the Sun.">
+  <div class="stage" data-widget="kepler"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Kepler spent years fighting with the orbit of Mars. The result was three rules that every planet, moon and satellite obeys.</p></div>
+    <div class="s-key">Planets move fastest when closest to the Sun, sweeping equal areas in equal times; the square of the year grows like the cube of the orbit's size.</div>
+    <ul class="s-learn"><li>Orbits are ellipses</li><li>Equal areas in equal times</li><li>T² ∝ a³</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">LAWS</span>Three rules</h2>
+    <ol class="steps">
+      <li><b>Ellipses</b> — each planet moves on an ellipse with the Sun at one focus.</li>
+      <li><b>Equal areas</b> — the line Sun–planet sweeps equal areas in equal times: the coloured slices in the animation all take the same time.</li>
+      <li><b>Harmony</b> — the square of the period is proportional to the cube of the semi-major axis.</li>
+    </ol>
+    <x-f name="Kepler's third law (Sun, years and AU)" tag="LAW">
+      \Big(\frac{T}{1\ \text{year}}\Big)^2=\Big(\frac{a}{1\ \text{AU}}\Big)^3
+      <note>T is the orbital period, a the semi-major axis; 1 AU = the Earth–Sun distance. Newton showed the constant depends on the Sun's mass.</note>
+    </x-f>
+    <x-ex id="h2-a" ans="1.881" tol="0.01" lvl="Basic">Mars has a = 1.524 AU. How long is its year, in Earth years?
+      <hint>T = a^1.5.</hint><sol>1.524^1.5 = 1.88 years (687 days).</sol></x-ex>
+    <x-mcq id="h2-b" answer="a">Where on its orbit is a planet fastest?
+      <opt>closest to the Sun (perihelion)</opt><opt>farthest from the Sun (aphelion)</opt><opt>it always has the same speed</opt>
+      <why>Equal areas in equal times: near the Sun the slice is short, so it must be swept faster.</why></x-mcq>
+  </div>
+</section>

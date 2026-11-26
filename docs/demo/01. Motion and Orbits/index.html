@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01. Motion and Orbits · Sky and Motion</title>
+<meta name="description" content="A small demo classbook: motion and orbits, waves and Fourier series, and the history of astronomy — animations, sliders, step-by-step derivations, quick checks and code."><meta property="og:title" content="01. Motion and Orbits · Sky and Motion"><meta property="og:description" content="A small demo classbook: motion and orbits, waves and Fourier series, and the history of astronomy — animations, sliders, step-by-step derivations, quick checks and code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sky-and-motion.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="01" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Sky <mark>Motion</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>physics &amp; astronomy</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>01. Motion and Orbits</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Position, velocity, acceleration" data-short="Position & velocity" data-badge="ANIMATION" data-time="15 min" data-level="Beginner"
+  data-sub="Three numbers describe how anything moves along a line. Watch them change together while a ball speeds up.">
+  <div class="stage" data-widget="cart"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A car pulling away from a traffic light, a falling apple, a rocket on the pad: all of them speed up. To describe it we need where it is, how fast that changes, and how fast <i>that</i> changes.</p></div>
+    <div class="s-key">Velocity is the slope of position; acceleration is the slope of velocity. Constant acceleration makes velocity a straight line and position a parabola.</div>
+    <ul class="s-learn"><li>Position x, velocity v, acceleration a</li><li>Motion with constant acceleration</li><li>Reading slopes on a graph</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Three numbers</h2>
+    <p>Press play: the ball starts at rest and gains 2 m/s of speed every second. Its <b>velocity</b> grows in a straight line, but the <b>distance</b> it covers each second grows too — so its position curves upward.</p>
+    <div class="formula" data-name="Motion with constant acceleration"><div class="f-head"><span class="t">RESULT</span>Motion with constant acceleration<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{v}{v}(\h{t}{t})=\h{v0}{v_0}+\h{a}{a}\,t,\qquad \h{xx}{x}(t)=\h{x0}{x_0}+v_0\,t+\tfrac12\,a\,t^2</div><div class="f-note">Valid only when a does not change. v is the slope of x(t); a is the slope of v(t).</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>t = np.linspace(0, 5, 100)
+x = x0 + v0*t + 0.5*a*t**2</code></pre><pre data-lang="js" hidden><code>const x = (t) =&gt; x0 + v0 * t + 0.5 * a * t * t;</code></pre></div></div>
+    <h2><span class="lv core">CORE</span>Worked numbers</h2>
+    <div class="xsteps" data-delay="1.6"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>A CAR LEAVES A TRAFFIC LIGHT (A = 3 M/S²)</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Start: \(x_0 = 0\), \(v_0 = 0\), \(a = 3\ \text{m/s}^2\).</li><li>After 4 s the speed is \(v = 0 + 3\cdot4 = 12\ \text{m/s}\) (43 km/h).</li><li>The distance is \(x = \tfrac12\cdot3\cdot4^2 = 24\ \text{m}\).</li><li>Check with the average speed: \(\tfrac{0+12}{2}\cdot4 = 24\ \text{m}\) ✓</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <div class="ex" id="m1-a" data-ans="24" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">A car starts from rest with a = 3 m/s². How far has it gone after 4 s, in metres?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>\(x = \tfrac12 a t^2\).</details><details><summary>Full solution</summary>½ · 3 · 16 = 24 m.</details></div>
+    <div class="ex mcq" id="m1-b" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">On a graph of position against time, a ball moving with constant acceleration draws…</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>a horizontal line</span></button><button class="mcq-o" data-k="b"><i>B</i><span>a straight sloped line</span></button><button class="mcq-o" data-k="c"><i>C</i><span>a parabola</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>x(t) contains t²: a parabola. Its velocity graph is the straight line.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Projectile motion" data-short="Projectiles" data-badge="MATH" data-time="20 min" data-level="Beginner"
+  data-sub="Throw something: it moves at constant speed sideways and falls like a dropped stone. Two simple motions at once give the parabola.">
+  <div class="stage" data-widget="projectile"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Galileo's great insight: horizontal and vertical motions do not disturb each other. Gravity pulls only down, so sideways nothing changes.</p></div>
+    <div class="s-key">Split the motion: x moves with constant velocity, y with constant acceleration −g. The range is maximal at 45° (without air).</div>
+    <ul class="s-learn"><li>Independence of x and y</li><li>Range, height and flight time</li><li>Why 45° goes furthest</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Two motions at once</h2>
+    <p>Change the angle and the speed, then play. The dots are equally spaced in time: equally spaced sideways (constant v<sub>x</sub>), bunched at the top where the vertical speed is small.</p>
+    <div class="formula" data-name="Range of a projectile"><div class="f-head"><span class="t">RESULT</span>Range of a projectile<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{R}{R}=\frac{\h{v0}{v_0}^2\,\sin 2\h{th}{\theta}}{\h{g}{g}},\qquad \h{H}{H}=\frac{v_0^2\sin^2\theta}{2g},\qquad T=\frac{2v_0\sin\theta}{g}</div><div class="f-note">Launched and landing at the same height, no air resistance. sin 2θ is largest (= 1) at θ = 45°.</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>R = v0**2 * np.sin(2*theta) / g</code></pre><pre data-lang="js" hidden><code>const R = v0 ** 2 * Math.sin(2 * theta) / g;</code></pre></div></div>
+    <div class="xsteps" data-delay="1.6"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>WHERE THE RANGE FORMULA COMES FROM</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Horizontally: \(x = v_0\cos\theta\; t\). Vertically: \(y = v_0\sin\theta\; t - \tfrac12 g t^2\).</li><li>It lands when \(y = 0\): \(t\,(v_0\sin\theta - \tfrac12 g t) = 0\), so \(T = 2v_0\sin\theta/g\).</li><li>Insert T in x: \(R = v_0\cos\theta \cdot 2v_0\sin\theta/g\).</li><li>Use \(2\sin\theta\cos\theta = \sin2\theta\): \(R = v_0^2\sin2\theta/g\).</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <div class="ex" id="m2-a" data-ans="40.77" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">A ball is kicked at 20 m/s and 45°. Range in metres? (g = 9.81 m/s²)</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>sin 90° = 1.</details><details><summary>Full solution</summary>400/9.81 = 40.8 m.</details></div>
+    <div class="ex" id="m2-b" data-ans="2.883" data-tol="0.01"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Same kick: flight time in seconds?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>T = 2 v₀ sin θ / g.</details><details><summary>Full solution</summary>2 · 20 · 0.7071 / 9.81 = 2.88 s.</details></div>
+    <div class="oral">With air resistance the best angle is below 45°. Why might that be?</div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Orbits: falling around the Earth" data-short="Orbits" data-badge="ANIMATION" data-time="20 min" data-level="Intermediate"
+  data-sub="Newton's cannon: fire fast enough and the ground curves away as fast as you fall. An orbit is a fall that never lands.">
+  <div class="stage" data-widget="orbit"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Newton imagined a cannon on a very high mountain. Slow shots land nearby; faster ones land further around the globe; at one special speed the cannonball comes back to the mountain.</p></div>
+    <div class="s-key">An orbiting object is in free fall all the time. Circular speed √(GM/r); √2 times faster and it escapes.</div>
+    <ul class="s-learn"><li>Newton's cannon</li><li>Circular and escape speed</li><li>Why astronauts float</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Fall, but miss</h2>
+    <p>Change the launch speed and play. From 400 km up, below about 7.55 km/s the shot hits the ground; at 7.67 km/s it circles the Earth; faster, the circle stretches into an ellipse; beyond √2 × 7.67 = 10.85 km/s it never returns (from the ground the same thresholds are 7.9 and 11.2 km/s).</p>
+    <div class="formula" data-name="Circular orbital speed"><div class="f-head"><span class="t">RESULT</span>Circular orbital speed<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{vc}{v_c}=\sqrt{\frac{\h{GM}{GM}}{\h{r}{r}}},\qquad v_{\rm esc}=\sqrt{2}\,v_c</div><div class="f-note">Gravity GM/r² provides exactly the centripetal acceleration v²/r. GM of the Earth = 3.986×10¹⁴ m³/s².</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>v_c = np.sqrt(GM / r)</code></pre><pre data-lang="js" hidden><code>const vc = Math.sqrt(GM / r);</code></pre></div></div>
+    <div class="ex" id="m3-a" data-ans="7.66" data-tol="0.03"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">The ISS flies 420 km above the surface (Earth radius 6371 km). Its speed in km/s?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>r = 6.791×10⁶ m.</details><details><summary>Full solution</summary>√(3.986×10¹⁴ / 6.791×10⁶) = 7661 m/s ≈ 7.66 km/s — one lap every 93 minutes.</details></div>
+    <div class="ex mcq" id="m3-b" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Why do astronauts on the ISS float?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>there is no gravity at 420 km</span></button><button class="mcq-o" data-k="b"><i>B</i><span>they and the station fall together</span></button><button class="mcq-o" data-k="c"><i>C</i><span>the station spins</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Gravity there is still 89% of the surface value. Everything falls with the same acceleration, so nothing presses on anything.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python and JavaScript snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

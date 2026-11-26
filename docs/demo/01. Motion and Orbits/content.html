@@ -1,0 +1,102 @@
+<!-- Motion and Orbits — demo unit (from examples/demo-notes/01-motion.md) -->
+
+<section class="lesson" data-title="Position, velocity, acceleration" data-short="Position & velocity" data-badge="ANIMATION" data-time="15 min" data-level="Beginner"
+  data-sub="Three numbers describe how anything moves along a line. Watch them change together while a ball speeds up.">
+  <div class="stage" data-widget="cart"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A car pulling away from a traffic light, a falling apple, a rocket on the pad: all of them speed up. To describe it we need where it is, how fast that changes, and how fast <i>that</i> changes.</p></div>
+    <div class="s-key">Velocity is the slope of position; acceleration is the slope of velocity. Constant acceleration makes velocity a straight line and position a parabola.</div>
+    <ul class="s-learn"><li>Position x, velocity v, acceleration a</li><li>Motion with constant acceleration</li><li>Reading slopes on a graph</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Three numbers</h2>
+    <p>Press play: the ball starts at rest and gains 2 m/s of speed every second. Its <b>velocity</b> grows in a straight line, but the <b>distance</b> it covers each second grows too — so its position curves upward.</p>
+    <x-f name="Motion with constant acceleration" tag="RESULT">
+      \h{v}{v}(\h{t}{t})=\h{v0}{v_0}+\h{a}{a}\,t,\qquad \h{xx}{x}(t)=\h{x0}{x_0}+v_0\,t+\tfrac12\,a\,t^2
+      <note>Valid only when a does not change. v is the slope of x(t); a is the slope of v(t).</note>
+      <py>
+      t = np.linspace(0, 5, 100)
+      x = x0 + v0*t + 0.5*a*t**2
+      </py>
+      <js>
+      const x = (t) => x0 + v0 * t + 0.5 * a * t * t;
+      </js>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Worked numbers</h2>
+    <x-steps title="A car leaves a traffic light (a = 3 m/s²)">
+      <step>Start: \(x_0 = 0\), \(v_0 = 0\), \(a = 3\ \text{m/s}^2\).</step>
+      <step>After 4 s the speed is \(v = 0 + 3\cdot4 = 12\ \text{m/s}\) (43 km/h).</step>
+      <step>The distance is \(x = \tfrac12\cdot3\cdot4^2 = 24\ \text{m}\).</step>
+      <step>Check with the average speed: \(\tfrac{0+12}{2}\cdot4 = 24\ \text{m}\) ✓</step>
+    </x-steps>
+    <x-ex id="m1-a" ans="24" tol="0.1" lvl="Basic">A car starts from rest with a = 3 m/s². How far has it gone after 4 s, in metres?
+      <hint>\(x = \tfrac12 a t^2\).</hint><sol>½ · 3 · 16 = 24 m.</sol></x-ex>
+    <x-mcq id="m1-b" answer="c">On a graph of position against time, a ball moving with constant acceleration draws…
+      <opt>a horizontal line</opt><opt>a straight sloped line</opt><opt>a parabola</opt>
+      <why>x(t) contains t²: a parabola. Its velocity graph is the straight line.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Projectile motion" data-short="Projectiles" data-badge="MATH" data-time="20 min" data-level="Beginner"
+  data-sub="Throw something: it moves at constant speed sideways and falls like a dropped stone. Two simple motions at once give the parabola.">
+  <div class="stage" data-widget="projectile"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Galileo's great insight: horizontal and vertical motions do not disturb each other. Gravity pulls only down, so sideways nothing changes.</p></div>
+    <div class="s-key">Split the motion: x moves with constant velocity, y with constant acceleration −g. The range is maximal at 45° (without air).</div>
+    <ul class="s-learn"><li>Independence of x and y</li><li>Range, height and flight time</li><li>Why 45° goes furthest</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Two motions at once</h2>
+    <p>Change the angle and the speed, then play. The dots are equally spaced in time: equally spaced sideways (constant v<sub>x</sub>), bunched at the top where the vertical speed is small.</p>
+    <x-f name="Range of a projectile" tag="RESULT">
+      \h{R}{R}=\frac{\h{v0}{v_0}^2\,\sin 2\h{th}{\theta}}{\h{g}{g}},\qquad \h{H}{H}=\frac{v_0^2\sin^2\theta}{2g},\qquad T=\frac{2v_0\sin\theta}{g}
+      <note>Launched and landing at the same height, no air resistance. sin 2θ is largest (= 1) at θ = 45°.</note>
+      <py>
+      R = v0**2 * np.sin(2*theta) / g
+      </py>
+      <js>
+      const R = v0 ** 2 * Math.sin(2 * theta) / g;
+      </js>
+    </x-f>
+    <x-steps title="Where the range formula comes from">
+      <step>Horizontally: \(x = v_0\cos\theta\; t\). Vertically: \(y = v_0\sin\theta\; t - \tfrac12 g t^2\).</step>
+      <step>It lands when \(y = 0\): \(t\,(v_0\sin\theta - \tfrac12 g t) = 0\), so \(T = 2v_0\sin\theta/g\).</step>
+      <step>Insert T in x: \(R = v_0\cos\theta \cdot 2v_0\sin\theta/g\).</step>
+      <step>Use \(2\sin\theta\cos\theta = \sin2\theta\): \(R = v_0^2\sin2\theta/g\).</step>
+    </x-steps>
+    <x-ex id="m2-a" ans="40.77" tol="0.1" lvl="Basic">A ball is kicked at 20 m/s and 45°. Range in metres? (g = 9.81 m/s²)
+      <hint>sin 90° = 1.</hint><sol>400/9.81 = 40.8 m.</sol></x-ex>
+    <x-ex id="m2-b" ans="2.883" tol="0.01" lvl="Intermediate">Same kick: flight time in seconds?
+      <hint>T = 2 v₀ sin θ / g.</hint><sol>2 · 20 · 0.7071 / 9.81 = 2.88 s.</sol></x-ex>
+    <x-think>With air resistance the best angle is below 45°. Why might that be?</x-think>
+  </div>
+</section>
+
+<section class="lesson" data-title="Orbits: falling around the Earth" data-short="Orbits" data-badge="ANIMATION" data-time="20 min" data-level="Intermediate"
+  data-sub="Newton's cannon: fire fast enough and the ground curves away as fast as you fall. An orbit is a fall that never lands.">
+  <div class="stage" data-widget="orbit"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Newton imagined a cannon on a very high mountain. Slow shots land nearby; faster ones land further around the globe; at one special speed the cannonball comes back to the mountain.</p></div>
+    <div class="s-key">An orbiting object is in free fall all the time. Circular speed √(GM/r); √2 times faster and it escapes.</div>
+    <ul class="s-learn"><li>Newton's cannon</li><li>Circular and escape speed</li><li>Why astronauts float</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Fall, but miss</h2>
+    <p>Change the launch speed and play. From 400 km up, below about 7.55 km/s the shot hits the ground; at 7.67 km/s it circles the Earth; faster, the circle stretches into an ellipse; beyond √2 × 7.67 = 10.85 km/s it never returns (from the ground the same thresholds are 7.9 and 11.2 km/s).</p>
+    <x-f name="Circular orbital speed" tag="RESULT">
+      \h{vc}{v_c}=\sqrt{\frac{\h{GM}{GM}}{\h{r}{r}}},\qquad v_{\rm esc}=\sqrt{2}\,v_c
+      <note>Gravity GM/r² provides exactly the centripetal acceleration v²/r. GM of the Earth = 3.986×10¹⁴ m³/s².</note>
+      <py>
+      v_c = np.sqrt(GM / r)
+      </py>
+      <js>
+      const vc = Math.sqrt(GM / r);
+      </js>
+    </x-f>
+    <x-ex id="m3-a" ans="7.66" tol="0.03" lvl="Intermediate">The ISS flies 420 km above the surface (Earth radius 6371 km). Its speed in km/s?
+      <hint>r = 6.791×10⁶ m.</hint><sol>√(3.986×10¹⁴ / 6.791×10⁶) = 7661 m/s ≈ 7.66 km/s — one lap every 93 minutes.</sol></x-ex>
+    <x-mcq id="m3-b" answer="b">Why do astronauts on the ISS float?
+      <opt>there is no gravity at 420 km</opt><opt>they and the station fall together</opt><opt>the station spins</opt>
+      <why>Gravity there is still 89% of the surface value. Everything falls with the same acceleration, so nothing presses on anything.</why></x-mcq>
+  </div>
+</section>

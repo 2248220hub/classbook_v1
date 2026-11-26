@@ -1,0 +1,60 @@
+{
+  "title": "Sky and Motion",
+  "subtitle": "a demo classbook",
+  "description": "A small demo classbook: motion and orbits, waves and Fourier series, and the history of astronomy — animations, sliders, step-by-step derivations, quick checks and code.",
+  "brand": [
+    "Sky",
+    "Motion"
+  ],
+  "credit_short": [
+    "open classbook",
+    "physics & astronomy"
+  ],
+  "avatar": "✦",
+  "author": "Classbook",
+  "key": "sky-and-motion",
+  "lang": "en",
+  "languages": {
+    "py": "Python",
+    "js": "JavaScript"
+  },
+  "palette": {},
+  "units": [
+    {
+      "id": "01",
+      "name": "Motion and Orbits",
+      "part": "Physics",
+      "color": "#2f84cb",
+      "status": "ready",
+      "folder": "01. Motion and Orbits",
+      "blurb": "From a rolling ball to the Space Station: kinematics, projectiles and why orbiting is falling."
+    },
+    {
+      "id": "02",
+      "name": "Waves",
+      "part": "Physics",
+      "color": "#7a61cc",
+      "status": "ready",
+      "folder": "02. Waves",
+      "blurb": "Travelling waves, superposition and beats, and how any shape is built from sines."
+    },
+    {
+      "id": "03",
+      "name": "A Short History of Astronomy",
+      "part": "History",
+      "color": "#e6824c",
+      "status": "ready",
+      "folder": "03. A Short History of Astronomy",
+      "blurb": "From Ptolemy to Newton in two lessons: no code, just ideas, timelines and Kepler's laws."
+    },
+    {
+      "id": "04",
+      "name": "Light and Spectra",
+      "part": "Physics",
+      "color": "#3ea255",
+      "status": "soon",
+      "folder": "04. Light and Spectra",
+      "blurb": ""
+    }
+  ]
+}

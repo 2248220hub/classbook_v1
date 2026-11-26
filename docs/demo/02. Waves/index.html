@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02. Waves · Sky and Motion</title>
+<meta name="description" content="A small demo classbook: motion and orbits, waves and Fourier series, and the history of astronomy — animations, sliders, step-by-step derivations, quick checks and code."><meta property="og:title" content="02. Waves · Sky and Motion"><meta property="og:description" content="A small demo classbook: motion and orbits, waves and Fourier series, and the history of astronomy — animations, sliders, step-by-step derivations, quick checks and code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sky-and-motion.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="02" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Sky <mark>Motion</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>physics &amp; astronomy</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>02. Waves</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="What is a wave" data-short="What is a wave" data-badge="ANIMATION" data-time="15 min" data-level="Beginner"
+  data-sub="A wave carries a pattern, not the stuff it moves through. Follow one red particle: it only bobs up and down.">
+  <div class="stage" data-widget="travel"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Sound, light, ripples on a pond and earthquakes are all waves. The water in a ripple stays where it is; what travels is the shape.</p></div>
+    <div class="s-key">A wave is a pattern that travels: v = f λ. Each particle just oscillates in place.</div>
+    <ul class="s-learn"><li>Amplitude, wavelength, frequency</li><li>Wave speed v = fλ</li><li>Particles vs the pattern</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The shape moves, the medium does not</h2>
+    <p>Change the wavelength and frequency: the crests move at v = f λ, while the red particle goes only up and down.</p>
+    <div class="formula" data-name="Travelling sine wave"><div class="f-head"><span class="t">DEFINITION</span>Travelling sine wave<span class="hint">hover the symbols ↓</span></div><div class="tex">y(x,t)=\h{A}{A}\,\sin\!\big(\h{k}{k}x-\h{w}{\omega} t\big),\qquad \h{vw}{v}=\frac{\omega}{k}=\h{f}{f}\,\h{lam}{\lambda}</div><div class="f-note">k = 2π/λ counts the waves per metre, ω = 2πf the oscillations per second.</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>y = A * np.sin(k*x - w*t)</code></pre><pre data-lang="js" hidden><code>const y = A * Math.sin(k * x - w * t);</code></pre></div></div>
+    <div class="ex" id="w1-a" data-ans="0.7795" data-tol="0.005"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">The note A (440 Hz) in air, where sound travels at 343 m/s. Wavelength in metres?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>λ = v / f.</details><details><summary>Full solution</summary>343/440 = 0.78 m.</details></div>
+    <div class="ex mcq" id="w1-b" data-mcq="a"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">A wave on a rope goes from left to right. A knot on the rope moves…</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>up and down, staying at the same place along the rope</span></button><button class="mcq-o" data-k="b"><i>B</i><span>to the right with the wave</span></button><button class="mcq-o" data-k="c"><i>C</i><span>it does not move at all</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>This is a transverse wave: the medium oscillates across the direction the pattern travels.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Superposition and beats" data-short="Superposition & beats" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="Two waves at the same place simply add. Two close frequencies add into a slow pulsation: beats, the tool musicians use to tune.">
+  <div class="stage" data-widget="beats"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Play two tuning forks that are almost, but not quite, equal: you hear a sound that swells and fades a few times per second.</p></div>
+    <div class="s-key">Waves add point by point. Two frequencies f₁ and f₂ beat at |f₁ − f₂|.</div>
+    <ul class="s-learn"><li>The superposition principle</li><li>Constructive and destructive interference</li><li>Beat frequency</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Just add them</h2>
+    <div class="formula" data-name="Beats"><div class="f-head"><span class="t">RESULT</span>Beats<span class="hint">hover the symbols ↓</span></div><div class="tex">\sin(2\pi f_1t)+\sin(2\pi f_2t)=2\cos\!\Big(2\pi\tfrac{f_1-f_2}{2}t\Big)\,\sin\!\Big(2\pi\tfrac{f_1+f_2}{2}t\Big),\qquad f_{\rm beat}=|f_1-f_2|</div><div class="f-note">A fast tone at the average frequency inside a slow envelope. The loudness peaks twice per envelope cycle, hence |f₁ − f₂|.</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>t = np.linspace(0, 1, 44100)
+s = np.sin(2*np.pi*440*t) + np.sin(2*np.pi*444*t)   # 4 beats per second</code></pre><pre data-lang="js" hidden><code>const s = (t) =&gt; Math.sin(2*Math.PI*440*t) + Math.sin(2*Math.PI*444*t);</code></pre></div></div>
+    <div class="ex" id="w2-a" data-ans="4" data-tol="0.01"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Two strings sound at 440 Hz and 444 Hz. How many beats per second?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>|f₁ − f₂|.</details><details><summary>Full solution</summary>4 beats per second. Tune until they vanish.</details></div>
+    <div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>import numpy as np
+t = np.linspace(0, 1, 44100)
+s = np.sin(2*np.pi*440*t) + np.sin(2*np.pi*444*t)
+print(round(abs(s).max(), 2))      # 2.0: the two waves line up 4 times a second</code></pre></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Any shape from sines" data-short="Fourier series" data-badge="ANIMATION" data-time="20 min" data-level="Intermediate"
+  data-sub="Add sines with the right sizes and you can build any repeating shape — even one with sharp corners. Watch a square wave appear.">
+  <div class="stage" data-widget="fourier"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Joseph Fourier claimed in 1807 that any periodic function is a sum of sines. It took mathematicians a century to make it rigorous; today it runs inside every phone, MP3 and JPEG.</p></div>
+    <div class="s-key">A periodic signal is a sum of harmonics; sharp features need many of them, and a jump always overshoots by about 9% (Gibbs).</div>
+    <ul class="s-learn"><li>Harmonics</li><li>The square-wave series</li><li>The Gibbs overshoot</li></ul>
+  </aside>
+  <div class="prose">
+    <div class="formula" data-name="Square wave as a sum of sines"><div class="f-head"><span class="t">SERIES</span>Square wave as a sum of sines<span class="hint">hover the symbols ↓</span></div><div class="tex">\operatorname{sq}(x)=\frac{4}{\pi}\h{sum}{\sum_{n=1,3,5,\dots}}\frac{\sin(nx)}{n}</div><div class="f-note">Only odd harmonics, with amplitudes 1/n. Adding terms sharpens the edges but never removes the overshoot next to the jump.</div><div class="codebox"><div class="cb-tabs"><button data-lang="py" data-file="" class="on">Python</button><button data-lang="js" data-file="" class="">JavaScript</button><span class="fn"></span><button class="copy">copy</button></div><pre data-lang="py"><code>sq = 4/np.pi * sum(np.sin(n*x)/n for n in range(1, 2*N, 2))</code></pre><pre data-lang="js" hidden><code>let sq = 0; for (let n = 1; n &lt; 2 * N; n += 2) sq += 4 / Math.PI * Math.sin(n * x) / n;</code></pre></div></div>
+    <div class="xsteps" data-delay="1.6"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>HOW THE SQUARE WAVE IS BUILT</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Start with the fundamental, \(\sin x\): right period, too round.</li><li>Add \(\tfrac13\sin3x\): the top flattens, the edges steepen.</li><li>Add \(\tfrac15\sin5x\), \(\tfrac17\sin7x\), …: each makes the corners sharper.</li><li>With many terms the shape is square, except a 9% spike near each jump that never goes away.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <div class="ex mcq" id="w3-a" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Which harmonics does a square wave contain?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>all of them, 1, 2, 3, …</span></button><button class="mcq-o" data-k="b"><i>B</i><span>only the odd ones, 1, 3, 5, …</span></button><button class="mcq-o" data-k="c"><i>C</i><span>only the even ones</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>The square wave is symmetric in a way that cancels every even harmonic.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python and JavaScript snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>
