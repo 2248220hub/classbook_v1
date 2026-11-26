@@ -12,10 +12,9 @@ step-by-step reveals, checked exercises and code labs — one folder, works offl
 
 ![MIT](https://img.shields.io/badge/licence-MIT-cfe3b2?style=flat-square&labelColor=1d1b18) ![Claude skill](https://img.shields.io/badge/Claude-skill-e4daf1?style=flat-square&labelColor=1d1b18) ![dependencies](https://img.shields.io/badge/dependencies-none-f8dcc4?style=flat-square&labelColor=1d1b18) ![offline](https://img.shields.io/badge/works-offline-d9e7f5?style=flat-square&labelColor=1d1b18)
 
-<img src="docs/images/tour.gif" alt="A tour of a classbook" width="100%">
+https://github.com/user-attachments/assets/9b1e8d28-3f3d-43d3-b609-cbffb0d75dbe
 
-video
-cla
+
 
 </div>
 
